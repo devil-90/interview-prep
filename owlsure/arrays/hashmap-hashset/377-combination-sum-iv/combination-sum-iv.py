@@ -1,17 +1,9 @@
 class Solution:
     def combinationSum4(self, nums: list[int], target: int) -> int:
-        dp = [-1]*(target+1)
-        def solve(target):
-            if target==0:
-                return 1
-            if target<0:
-                return 0
-            if dp[target] != -1:
-                return dp[target]
-            ways=0
+        dp = [0]*(target+1)
+        dp[0]=1
+        for t in range(1, target+1):
             for num in nums:
-                ways+=solve(target-num)
-                dp[target] = ways
-            return dp[target]
-        return solve(target)
-        
+                if t>=num:
+                    dp[t]+=dp[t-num]
+        return dp[target]
